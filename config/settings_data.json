@@ -25,7 +25,7 @@
     "type_size_h5": "18",
     "type_case_h6": "none",
     "badge_position": "top-right",
-    "badge_corner_radius": 0,
+    "badge_corner_radius": 2,
     "badge_sale_color_scheme": "scheme-8ef90d17-680c-4bbd-9162-b404165c9104",
     "badge_sold_out_color_scheme": "scheme-1",
     "badge_font_family": "body",
@@ -35,6 +35,7 @@
     "popover_border": "none",
     "currency_code_enabled_product_pages": false,
     "currency_code_enabled_product_cards": false,
+    "quick_add": true,
     "product_corner_radius": 0,
     "card_corner_radius": 0,
     "variant_button_radius": 0,
@@ -394,7 +395,7 @@
       },
       "scheme-8ef90d17-680c-4bbd-9162-b404165c9104": {
         "settings": {
-          "background": "#0852A5",
+          "background": "#0852a5",
           "foreground_heading": "#fcfcfc",
           "foreground": "#fcfcfc",
           "primary": "#0852a5",
