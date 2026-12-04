@@ -109,7 +109,7 @@
             "price_a7krng": {
               "type": "price",
               "settings": {
-                "show_sale_price_first": true,
+                "show_sale_price_first": false,
                 "show_installments": true,
                 "show_tax_info": true,
                 "type_preset": "h4",
@@ -760,6 +760,9 @@
           ]
         }
       },
+      "custom_css": [
+        ".compare-at-price {font-size: 0.65em;}"
+      ],
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
