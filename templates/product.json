@@ -761,7 +761,7 @@
         }
       },
       "custom_css": [
-        ".compare-at-price {font-size: 0.65em;}"
+        ".compare-at-price {font-size: 0.75em;}"
       ],
       "settings": {
         "content_width": "content-center-aligned",
