@@ -849,7 +849,7 @@
           "settings": {
             "product_card_gap": 0,
             "inherit_color_scheme": false,
-            "color_scheme": "skin-car-schema",
+            "color_scheme": "scheme-1",
             "border": "none",
             "border_width": 0,
             "border_opacity": 100,
