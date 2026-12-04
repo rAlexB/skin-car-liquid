@@ -385,7 +385,7 @@
         }
       },
       "custom_css": [
-        ".compare-at-price {font-size: 0.9em;}"
+        ".compare-at-price {font-size: 0.89em;}"
       ],
       "name": "Featured collection",
       "settings": {
