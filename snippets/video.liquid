@@ -115,7 +115,7 @@
       }}
     {% else %}
      {% if request.page_type == 'product' %}
-{{ video | video_tag: image_size: '2500x', autoplay: true, loop: video_loop, muted: false, controls: true }}
+{{ video | video_tag: image_size: '2500x', autoplay: false, loop: video_loop, muted: false, controls: true }}
 {% else %}
   {{ video | video_tag: image_size: '2500x', autoplay: true, loop: video_loop, muted: true, controls: controls }}
 {% endif %}
