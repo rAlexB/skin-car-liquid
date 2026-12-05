@@ -22,6 +22,29 @@
 
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 <div class="bundles full-width color-{{ section.settings.color_scheme }}">
+  {%- if section.settings.show_decoration -%}
+    {%- liquid
+      if section.settings.decoration != blank
+        assign flake_src = section.settings.decoration | image_url: width: 400
+      else
+        assign flake_src = 'snow_flake_skincardetailing.svg' | asset_url
+      endif
+      # side, x, y(px), size(px), rotation(deg), opacity — big near the corners, smaller/fainter as they "fall"
+      assign flakes = 'left,2%,12,90,0,1|left,12%,80,46,20,0.8|left,4%,165,32,35,0.6|left,17%,22,26,10,0.7|left,9%,230,20,50,0.45|right,3%,24,74,15,1|right,14%,96,38,30,0.8|right,2%,178,50,5,0.6|right,19%,34,22,25,0.7|right,8%,250,18,40,0.45' | split: '|'
+    -%}
+    <div class="bundles__decoration" style="opacity: {{ section.settings.decoration_opacity | divided_by: 100.0 }};" aria-hidden="true">
+      {%- for flake in flakes -%}
+        {%- assign f = flake | split: ',' -%}
+        <img
+          class="bundles__flake"
+          src="{{ flake_src }}"
+          alt=""
+          loading="lazy"
+          style="{{ f[0] }}: {{ f[1] }}; top: {{ f[2] }}px; --flake-size: {{ f[3] }}px; rotate: {{ f[4] }}deg; opacity: {{ f[5] }};"
+        >
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
   {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
     <div class="bundles__header">
       {%- if section.settings.heading != blank -%}
@@ -154,7 +177,33 @@
 
 {% stylesheet %}
   .bundles {
+    position: relative;
     padding-inline: var(--page-margin);
+  }
+
+  .bundles__decoration {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    --flake-scale: 1;
+  }
+
+  .bundles__flake {
+    position: absolute;
+    width: calc(var(--flake-size) * var(--flake-scale));
+    height: auto;
+  }
+
+  @media (max-width: 749px) {
+    .bundles__decoration {
+      --flake-scale: 0.55;
+    }
+  }
+
+  /* keep content above the decoration */
+  .bundles > :not(.bundles__decoration) {
+    position: relative;
   }
 
   .bundles__header {
@@ -432,6 +481,29 @@
       "type": "textarea",
       "id": "subheading",
       "label": "t:settings.subheading"
+    },
+    {
+      "type": "header",
+      "content": "t:content.background"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_decoration",
+      "label": "t:settings.show_decoration",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "decoration",
+      "label": "t:settings.image",
+      "visible_if": "{{ section.settings.show_decoration }}"
+    },
+    {
+      "type": "range",
+      "id": "decoration_opacity",
+      "label": "t:settings.opacity",
+      "min": 0, "max": 100, "step": 5, "unit": "%", "default": 100,
+      "visible_if": "{{ section.settings.show_decoration }}"
     },
     {
       "type": "checkbox",

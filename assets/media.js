@@ -49,8 +49,8 @@ class DeferredMedia extends Component {
    */
   showDeferredMedia = () => {
     this.loadContent(true);
-    this.isPlaying = true;
-    this.updatePlayPauseHint(this.isPlaying);
+    // Product-page videos render without autoplay (video.liquid), so the click must start playback itself
+    this.playMedia();
   };
 
   /**

@@ -758,6 +758,7 @@
     "below_media": "Below media"
   },
   "settings": {
+    "show_decoration": "Show decoration",
     "card_width": "Card width",
     "show_price": "Show price on media",
     "rows": "Rows (desktop)",
