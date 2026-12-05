@@ -9,6 +9,13 @@
   endif
 -%}
 
+{% style %}
+  /* base.css makes body sections transparent; paint the scheme on the full bar (padding + lines area) */
+  #shopify-section-{{ section.id }} .announcement-bar {
+    background-color: var(--color-background);
+  }
+{% endstyle %}
+
 <script
   src="{{ 'marquee.js' | asset_url }}"
   type="module"
