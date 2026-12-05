@@ -11,6 +11,11 @@
 -%}
 
 {% style %}
+  {%- if section.settings.heading_font != 'default' %}
+  #shopify-section-{{ section.id }} .bundles__heading {
+    font-family: {{ section.settings.heading_font }};
+  }
+  {%- endif %}
   #shopify-section-{{ section.id }} {
     --bundle-width: {{ section.settings.card_width }}px;
     --bundle-gap: {{ section.settings.gap }}px;
@@ -66,7 +71,7 @@
         {%- assign variant = product.selected_or_first_available_variant -%}
         <div class="bundles__item" style="--bundle-ratio: {{ block.settings.aspect_ratio }};" {{ block.shopify_attributes }}>
           {%- if block.settings.heading != blank -%}
-            <h3 class="bundles__name">{{ block.settings.heading }}</h3>
+            <h3 class="bundles__name"{% if block.settings.heading_font != 'default' %} style="font-family: {{ block.settings.heading_font }};"{% endif %}>{{ block.settings.heading }}</h3>
           {%- endif -%}
           {%- if block.settings.caption != blank -%}
             <p class="bundles__caption">{{ block.settings.caption }}</p>
@@ -478,6 +483,20 @@
       "label": "t:settings.heading"
     },
     {
+      "type": "select",
+      "id": "heading_font",
+      "label": "t:settings.font",
+      "options": [
+        { "value": "default", "label": "t:options.default" },
+        { "value": "var(--font-brand)", "label": "t:options.brand_font" },
+        { "value": "var(--font-heading--family)", "label": "t:options.heading" },
+        { "value": "var(--font-subheading--family)", "label": "t:options.subheading" },
+        { "value": "var(--font-body--family)", "label": "t:options.body" },
+        { "value": "var(--font-accent--family)", "label": "t:options.accent" }
+      ],
+      "default": "var(--font-brand)"
+    },
+    {
       "type": "textarea",
       "id": "subheading",
       "label": "t:settings.subheading"
@@ -544,6 +563,20 @@
           "type": "inline_richtext",
           "id": "heading",
           "label": "t:settings.heading"
+        },
+        {
+          "type": "select",
+          "id": "heading_font",
+          "label": "t:settings.font",
+          "options": [
+            { "value": "default", "label": "t:options.default" },
+            { "value": "var(--font-brand)", "label": "t:options.brand_font" },
+            { "value": "var(--font-heading--family)", "label": "t:options.heading" },
+            { "value": "var(--font-subheading--family)", "label": "t:options.subheading" },
+            { "value": "var(--font-body--family)", "label": "t:options.body" },
+            { "value": "var(--font-accent--family)", "label": "t:options.accent" }
+          ],
+          "default": "var(--font-brand)"
         },
         {
           "type": "product",

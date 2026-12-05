@@ -590,6 +590,7 @@
     "actions_display_style": "Estilo de menu"
   },
   "options": {
+    "brand_font": "Marca (Baradig)",
     "apple": "Apple",
     "arrow": "Seta",
     "auto": "Automático",

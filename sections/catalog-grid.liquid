@@ -1,4 +1,9 @@
 {% style %}
+  {%- if section.settings.heading_font != 'default' %}
+  #shopify-section-{{ section.id }} .catalog-grid__heading {
+    font-family: {{ section.settings.heading_font }};
+  }
+  {%- endif %}
   #shopify-section-{{ section.id }} {
     margin-top: {{ section.settings.margin_top }}rem;
     margin-bottom: {{ section.settings.margin_bottom }}rem;
@@ -243,6 +248,20 @@
       "id": "heading",
       "label": "Heading",
       "default": "Shop by Category"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "t:settings.font",
+      "options": [
+        { "value": "default", "label": "t:options.default" },
+        { "value": "var(--font-brand)", "label": "t:options.brand_font" },
+        { "value": "var(--font-heading--family)", "label": "t:options.heading" },
+        { "value": "var(--font-subheading--family)", "label": "t:options.subheading" },
+        { "value": "var(--font-body--family)", "label": "t:options.body" },
+        { "value": "var(--font-accent--family)", "label": "t:options.accent" }
+      ],
+      "default": "var(--font-brand)"
     },
     {
       "type": "header",

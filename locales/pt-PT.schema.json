@@ -602,6 +602,7 @@
     "aspect_3_4": "3:4 — Retrato"
   },
   "options": {
+    "brand_font": "Marca (Baradig)",
     "apple": "Maçã",
     "arrow": "Seta",
     "auto": "Automático",

@@ -448,6 +448,7 @@
     "before_after_slider": "Before / After Slider"
   },
   "options": {
+    "brand_font": "Brand (Baradig)",
     "above_carousel": "Above carousel",
     "accent": "Accent",
     "all": "All",
