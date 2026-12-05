@@ -194,6 +194,7 @@
     "layered_slideshow": "Apresentação em camadas"
   },
   "settings": {
+    "line_offset": "Distância à margem",
     "show_lines": "Mostrar linhas",
     "show_decoration": "Mostrar decoração",
     "card_width": "Largura do cartão",
@@ -876,6 +877,7 @@
     "icons": "Ícones"
   },
   "content": {
+    "lines": "Linhas",
     "advanced": "Avançado",
     "background_image": "Imagem de fundo",
     "background_video": "Vídeo de fundo",
@@ -1097,7 +1099,7 @@
     "subheading_placeholder": "Uma frase curta abaixo do título"
   },
   "info": {
-    "lines_min_padding": "Duas linhas na cor principal dentro da barra. Só aparecem com preenchimento superior e inferior de pelo menos 8px.",
+    "lines_min_padding": "As linhas só aparecem quando o preenchimento superior e inferior é pelo menos a distância à margem mais a espessura.",
     "card_width_hover": "Largura para a qual o cartão cresce ao passar o rato. Os cartões encolhem para caber na linha.",
     "video_alt_text": "Descreva o vídeo para utilizadores de tecnologia de apoio",
     "video_autoplay": "Os vídeos serão silenciados por predefinição",

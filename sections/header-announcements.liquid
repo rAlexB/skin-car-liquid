@@ -1,9 +1,10 @@
 
 
 {%- liquid
-  # lines need room: only when both paddings leave at least 8px around them
+  # lines need room: only when each line (offset + thickness) fits inside its padding
   assign show_lines = false
-  if section.settings.show_lines and section.settings['padding-block-start'] >= 8 and section.settings['padding-block-end'] >= 8
+  assign line_room = section.settings.line_offset | plus: section.settings.line_thickness
+  if section.settings.show_lines and section.settings['padding-block-start'] >= line_room and section.settings['padding-block-end'] >= line_room
     assign show_lines = true
   endif
 -%}
@@ -17,7 +18,7 @@
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 <aside
   class="announcement-bar spacing-style section section--{{ section.settings.section_width }} color-{{ section.settings.color_scheme }}{% if show_lines %} announcement-bar--lines{% endif %}"
-  style="{% render 'spacing-padding', settings: section.settings %}; --border-bottom-width: {{ section.settings.divider_width }}px;"
+  style="{% render 'spacing-padding', settings: section.settings %}; --border-bottom-width: {{ section.settings.divider_width }}px; --line-offset: {{ section.settings.line_offset }}px; --line-thickness: {{ section.settings.line_thickness }}px; --line-color: {{ section.settings.line_color }};"
 >
   <marquee-component
     class="announcement-bar__marquee"
@@ -51,17 +52,17 @@
     content: '';
     position: absolute;
     inset-inline: 0;
-    height: 1px;
-    background-color: var(--color-primary);
+    height: var(--line-thickness);
+    background-color: var(--line-color);
     pointer-events: none;
   }
 
   .announcement-bar--lines::before {
-    top: calc(var(--padding-block-start) / 2);
+    top: var(--line-offset);
   }
 
   .announcement-bar--lines::after {
-    bottom: calc(var(--padding-block-end) / 2);
+    bottom: var(--line-offset);
   }
 
   .announcement-bar__slide {
@@ -89,7 +90,8 @@
     }
   ],
   "enabled_on": {
-    "groups": ["header"]
+    "groups": ["header"],
+    "templates": ["*"]
   },
   "settings": [
     {
@@ -102,11 +104,41 @@
       "unit": "sec"
     },
     {
+      "type": "header",
+      "content": "t:content.lines"
+    },
+    {
       "type": "checkbox",
       "id": "show_lines",
       "label": "t:settings.show_lines",
       "info": "t:info.lines_min_padding",
-      "default": false
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "line_thickness",
+      "label": "t:settings.thickness",
+      "min": 1, "max": 6, "step": 1, "unit": "px", "default": 1,
+      "visible_if": "{{ section.settings.show_lines }}"
+    },
+    {
+      "type": "range",
+      "id": "line_offset",
+      "label": "t:settings.line_offset",
+      "min": 0, "max": 50, "step": 1, "unit": "px", "default": 6,
+      "visible_if": "{{ section.settings.show_lines }}"
+    },
+    {
+      "type": "select",
+      "id": "line_color",
+      "label": "t:settings.color",
+      "options": [
+        { "value": "var(--color-primary)", "label": "t:options.primary" },
+        { "value": "var(--color-foreground)", "label": "t:options.text" },
+        { "value": "var(--color-foreground-heading)", "label": "t:options.heading" }
+      ],
+      "default": "var(--color-primary)",
+      "visible_if": "{{ section.settings.show_lines }}"
     },
     {
       "type": "header",
