@@ -33,6 +33,9 @@
   }
   :root {
     --font-brand: 'Baradig', sans-serif;
+    /* Theme-style pair so typography-style.liquid can derive the weight (family -> weight) */
+    --font-brand--family: var(--font-brand);
+    --font-brand--weight: 700;
     /* Use the logo/brand font for H1 headings (overrides theme-styles-variables) */
     --font-h1--family: var(--font-brand);
     --page-width: var(--{{ settings.page_width }}-page-width, 90rem);
