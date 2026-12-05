@@ -193,6 +193,7 @@
     "layered_slideshow": "Apresentação de slides em camadas"
   },
   "settings": {
+    "show_lines": "Mostrar linhas",
     "show_decoration": "Mostrar decoração",
     "card_width": "Largura do cartão",
     "show_price": "Mostrar preço na imagem",
@@ -1077,6 +1078,7 @@
     "new_arrivals": "Novidades"
   },
   "info": {
+    "lines_min_padding": "Duas linhas na cor principal dentro da barra. Só aparecem com preenchimento superior e inferior de pelo menos 8px.",
     "card_width_hover": "Largura para a qual o cartão cresce ao passar o mouse. Os cartões encolhem para caber na linha.",
     "video_alt_text": "Descreva o vídeo para usuários de tecnologia assistiva",
     "video_autoplay": "Os vídeos ficarão sem som por padrão",

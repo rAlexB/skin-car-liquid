@@ -2,29 +2,24 @@
 
 {%- assign block_settings = block.settings -%}
 {%- assign plain_text = block_settings.text | strip_newlines | strip_html | strip -%}
-{%- assign block_index = section.blocks | find_index: 'id', block.id -%}
 
 {%- unless plain_text == '' -%}
-  <slideshow-slide
-    ref="slides[]"
+  <div
     class="
       announcement-bar__slide
       text-block
       text-block--{{ block.id }}
       text-block--align-center
-      text-block--full-width
       custom-typography
       {% if block_settings.font_size != "" %}custom-font-size{% endif %}
       {% if block_settings.weight != "" %}custom-font-weight{% endif %}
     "
     style="
       {% render 'typography-style', settings: block_settings, preset: 'custom' %}
-      --width: 100%;
       --text-align: center;
       --line-height: 1;
     "
     {{ block.shopify_attributes }}
-    aria-hidden="{% if block_index == 0 %}false{% else %}true{% endif %}"
   >
     <p class="announcement-bar__text">
       {{ block.settings.text }}
@@ -40,7 +35,7 @@
         </span>
       </a>
     {% endif %}
-  </slideshow-slide>
+  </div>
 {%- endunless -%}
 
 {% stylesheet %}
