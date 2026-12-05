@@ -76,5 +76,13 @@
     {% endif %}
     --letter-spacing: var(--letter-spacing--{{ type }}-{{ settings.letter_spacing }});
   {%- endif -%}
+  {%- comment -%} Heading presets (h1–h6): per-block font from the `heading_font` setting {%- endcomment -%}
+  {%- assign heading_presets = 'h1,h2,h3,h4,h5,h6' | split: ',' -%}
+  {%- if settings.heading_font != blank and heading_presets contains preset -%}
+    --font-{{ preset }}--family: {{ settings.heading_font }};
+  {%- endif -%}
+  {%- if settings.weight != blank and heading_presets contains preset -%}
+    --font-{{ preset }}--weight: {{ settings.weight }};
+  {%- endif -%}
 {%- endcapture -%}
 {{- variables | strip | strip_newlines -}}
