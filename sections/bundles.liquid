@@ -42,7 +42,9 @@
 
         {%- assign variant = product.selected_or_first_available_variant -%}
         <div class="bundles__item" {{ block.shopify_attributes }}>
-          <h3 class="bundles__name">{{ product.title }}</h3>
+          {%- if block.settings.heading != blank -%}
+            <h3 class="bundles__name">{{ block.settings.heading }}</h3>
+          {%- endif -%}
 
           {%- if product == blank -%}
             <div class="bundles__card">
@@ -77,12 +79,7 @@
             {%- endif -%}
 
             {%- if product.media.size > 1 -%}
-              <button type="button" class="bundles__arrow bundles__arrow--prev" data-bundle-step="-1" aria-label="{{ 'accessibility.slideshow_previous' | t }}">
-                {{- 'icon-chevron-left.svg' | inline_asset_content -}}
-              </button>
-              <button type="button" class="bundles__arrow bundles__arrow--next" data-bundle-step="1" aria-label="{{ 'accessibility.slideshow_next' | t }}">
-                {{- 'icon-chevron-right.svg' | inline_asset_content -}}
-              </button>
+              {%- render 'slideshow-arrows', icon_style: 'chevron' -%}
             {%- endif -%}
           </div>
 
@@ -99,10 +96,11 @@
               {%- if product.has_only_default_variant -%}
                 <input type="hidden" name="id" ref="variantId" value="{{ variant.id }}">
               {%- else -%}
+                <div class="variant-option__select-wrapper">
                 <select
                   name="id"
                   ref="variantId"
-                  class="bundles__variant"
+                  class="variant-option__select"
                   aria-label="{{ product.title | escape }}"
                   data-bundle-variant
                 >
@@ -117,6 +115,10 @@
                     </option>
                   {%- endfor -%}
                 </select>
+                <svg aria-hidden="true" focusable="false" class="icon icon-caret" viewBox="0 0 10 6">
+                  {%- render 'icon', icon: 'caret' -%}
+                </svg>
+                </div>
               {%- endif -%}
 
               {%- if product.available -%}
@@ -149,12 +151,25 @@
   .bundles__header {
     max-width: var(--page-width);
     margin: 0 auto 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
     text-align: center;
     color: var(--color-foreground);
   }
 
+  .bundles__heading {
+    margin: 0;
+  }
+
+  /* matches .ba-slider__subheading */
   .bundles__subheading {
-    margin-top: 0.5rem;
+    color: var(--color-foreground);
+    opacity: 0.75;
+    margin: 0;
+    max-width: 52ch;
+    line-height: 1.6;
   }
 
   .bundles__rows {
@@ -230,45 +245,15 @@
     pointer-events: none;
   }
 
-  .bundles__arrow {
-    position: absolute;
-    top: 50%;
-    z-index: 2;
-    translate: 0 -50%;
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    padding: 0;
-    border: 0;
-    background: var(--color-background);
-    color: var(--color-foreground);
-    cursor: pointer;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-
-  .bundles__arrow svg {
-    width: 1rem;
-    height: 1rem;
-  }
-
-  .bundles__arrow--prev { inset-inline-start: 0.5rem; }
-  .bundles__arrow--next { inset-inline-end: 0.5rem; }
-
-  .bundles__card:hover .bundles__arrow,
-  .bundles__arrow:focus-visible {
-    opacity: 1;
+  .bundles__card:hover slideshow-arrows .slideshow-control,
+  .bundles__card slideshow-arrows .slideshow-control:focus-visible {
+    animation: arrowsSlideIn var(--animation-speed) var(--animation-easing) forwards;
   }
 
   .bundles__form form {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-  }
-
-  .bundles__variant {
-    width: 100%;
   }
 
   .bundles__atc {
@@ -282,7 +267,7 @@
   }
 
   @media (hover: none) {
-    .bundles__arrow {
+    .bundles__card slideshow-arrows {
       display: none;
     }
   }
@@ -379,9 +364,8 @@
       observer.observe(card);
       card.addEventListener('mouseenter', () => desktop.matches && play(activeVideo(card)));
       card.addEventListener('mouseleave', () => desktop.matches && pauseAll(card));
-      card.querySelectorAll('[data-bundle-step]').forEach((btn) =>
-        btn.addEventListener('click', () => show(card, activeIndex(card) + Number(btn.dataset.bundleStep)))
-      );
+      card.querySelector('.slideshow-control--previous')?.addEventListener('click', () => show(card, activeIndex(card) - 1));
+      card.querySelector('.slideshow-control--next')?.addEventListener('click', () => show(card, activeIndex(card) + 1));
     });
 
     root.querySelectorAll('[data-bundle-variant]').forEach((select) =>
@@ -407,13 +391,13 @@
       "type": "range",
       "id": "margin_top",
       "label": "t:settings.margin_top",
-      "min": 0, "max": 10, "step": 0.5, "unit": "rem", "default": 4
+      "min": 0, "max": 10, "step": 0.5, "unit": "rem", "default": 0
     },
     {
       "type": "range",
       "id": "margin_bottom",
       "label": "t:settings.margin_bottom",
-      "min": 0, "max": 10, "step": 0.5, "unit": "rem", "default": 4
+      "min": 0, "max": 10, "step": 0.5, "unit": "rem", "default": 0
     },
     {
       "type": "header",
@@ -427,7 +411,8 @@
     {
       "type": "inline_richtext",
       "id": "subheading",
-      "label": "t:settings.subheading"
+      "label": "t:settings.subheading",
+      "placeholder": "t:text_defaults.subheading_placeholder"
     },
     {
       "type": "checkbox",
@@ -450,13 +435,13 @@
       "id": "card_width",
       "label": "t:settings.card_width",
       "info": "t:info.card_width_hover",
-      "min": 200, "max": 700, "step": 10, "unit": "px", "default": 360
+      "min": 200, "max": 900, "step": 10, "unit": "px", "default": 400
     },
     {
       "type": "range",
       "id": "card_height",
       "label": "t:settings.card_height",
-      "min": 250, "max": 900, "step": 10, "unit": "px", "default": 520
+      "min": 200, "max": 900, "step": 10, "unit": "px", "default": 400
     },
     {
       "type": "range",
@@ -470,6 +455,11 @@
       "type": "bundle",
       "name": "t:names.bundle",
       "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "t:settings.heading"
+        },
         {
           "type": "product",
           "id": "product",
