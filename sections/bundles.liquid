@@ -12,11 +12,11 @@
 
 {% style %}
   #shopify-section-{{ section.id }} {
-    --bundle-width: {{ section.settings.card_size }}rem;
-    --bundle-gap: {{ section.settings.card_gap }}rem;
+    --bundle-width: {{ section.settings.card_width }}px;
+    --bundle-gap: {{ section.settings.gap }}px;
   }
   #shopify-section-{{ section.id }} .bundles {
-    padding-block: {{ section.settings.padding_top }}rem {{ section.settings.padding_bottom }}rem;
+    padding-block: {{ section.settings['padding-block-start'] }}px {{ section.settings['padding-block-end'] }}px;
   }
 {% endstyle %}
 
@@ -65,7 +65,7 @@
                     {{
                       media.preview_image
                       | image_url: width: 1200
-                      | image_tag: loading: 'lazy', widths: '400,600,900,1200', sizes: '(min-width: 46.875rem) 40vw, 100vw'
+                      | image_tag: loading: 'lazy', widths: '400,600,900,1200', sizes: '(min-width: 750px) 40vw, 100vw'
                     }}
                   {%- endif -%}
                 </div>
@@ -260,7 +260,7 @@
     width: 100%;
   }
 
-  @media (hover: hover) and (min-width: 46.875rem) {
+  @media (hover: hover) and (min-width: 750px) {
     .bundles__item:hover {
       flex-shrink: 0;
     }
@@ -272,7 +272,7 @@
     }
   }
 
-  @media (max-width: 46.8125rem) {
+  @media (max-width: 749px) {
     :root:has(.bundles) {
       scroll-snap-type: y proximity;
     }
@@ -294,7 +294,7 @@
     if (!root || root.dataset.bundlesInit) return;
     root.dataset.bundlesInit = '1';
 
-    const desktop = matchMedia('(hover: hover) and (min-width: 46.875rem)');
+    const desktop = matchMedia('(hover: hover) and (min-width: 750px)');
     const ADVANCE_MS = 3000;
 
     const slides = (card) => [...card.querySelectorAll('.bundles__slide')];
@@ -388,15 +388,15 @@
     },
     {
       "type": "range",
-      "id": "padding_top",
+      "id": "padding-block-start",
       "label": "t:settings.top",
-      "min": 0, "max": 6, "step": 0.25, "unit": "rem", "default": 3
+      "min": 0, "max": 100, "step": 1, "unit": "px", "default": 48
     },
     {
       "type": "range",
-      "id": "padding_bottom",
+      "id": "padding-block-end",
       "label": "t:settings.bottom",
-      "min": 0, "max": 6, "step": 0.25, "unit": "rem", "default": 3
+      "min": 0, "max": 100, "step": 1, "unit": "px", "default": 48
     },
     {
       "type": "header",
@@ -431,16 +431,16 @@
     },
     {
       "type": "range",
-      "id": "card_size",
+      "id": "card_width",
       "label": "t:settings.size",
       "info": "t:info.card_width_hover",
-      "min": 12.5, "max": 56, "step": 0.5, "unit": "rem", "default": 25
+      "min": 200, "max": 900, "step": 10, "unit": "px", "default": 400
     },
     {
       "type": "range",
-      "id": "card_gap",
+      "id": "gap",
       "label": "t:settings.gap",
-      "min": 0, "max": 3, "step": 0.125, "unit": "rem", "default": 0.75
+      "min": 0, "max": 48, "step": 2, "unit": "px", "default": 12
     }
   ],
   "blocks": [
