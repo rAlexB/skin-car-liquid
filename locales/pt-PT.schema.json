@@ -194,6 +194,7 @@
     "layered_slideshow": "Apresentação em camadas"
   },
   "settings": {
+    "card_width": "Largura do cartão",
     "show_price": "Mostrar preço na imagem",
     "rows": "Linhas (computador)",
     "alignment": "Alinhamento",

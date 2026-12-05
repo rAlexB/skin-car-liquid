@@ -41,7 +41,7 @@
         {%- if row_index == 0 -%}<div class="bundles__row">{%- endif -%}
 
         {%- assign variant = product.selected_or_first_available_variant -%}
-        <div class="bundles__item" {{ block.shopify_attributes }}>
+        <div class="bundles__item" style="--bundle-ratio: {{ block.settings.aspect_ratio }};" {{ block.shopify_attributes }}>
           {%- if block.settings.heading != blank -%}
             <h3 class="bundles__name">{{ block.settings.heading }}</h3>
           {%- endif -%}
@@ -75,13 +75,22 @@
             </div>
 
             {%- if section.settings.show_price -%}
-              <span class="bundles__price" data-bundle-price>{{ variant.price | money }}</span>
+              <span class="bundles__price" data-bundle-price>
+                <s class="bundles__compare" data-bundle-compare{% unless variant.compare_at_price > variant.price %} hidden{% endunless %}>
+                  {{- variant.compare_at_price | money -}}
+                </s>
+                <span data-bundle-current>{{ variant.price | money }}</span>
+              </span>
             {%- endif -%}
 
             {%- if product.media.size > 1 -%}
-              {%- render 'slideshow-arrows', icon_style: 'chevron' -%}
+              {%- render 'slideshow-arrows', icon_style: 'arrow' -%}
             {%- endif -%}
           </div>
+
+          {%- if block.settings.caption != blank -%}
+            <p class="bundles__caption">{{ block.settings.caption }}</p>
+          {%- endif -%}
 
           <product-form-component
             class="bundles__form"
@@ -108,6 +117,7 @@
                     <option
                       value="{{ v.id }}"
                       data-price="{{ v.price | money | escape }}"
+                      data-compare="{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | escape }}{% endif %}"
                       {% if v.id == variant.id %}selected{% endif %}
                       {% unless v.available %}disabled{% endunless %}
                     >
@@ -204,7 +214,7 @@
 
   .bundles__card {
     position: relative;
-    aspect-ratio: 1;
+    aspect-ratio: var(--bundle-ratio, 1);
     overflow: hidden;
     background: var(--color-background);
   }
@@ -240,14 +250,26 @@
     inset-inline-start: 1rem;
     z-index: 1;
     padding: 0.25rem 0.75rem;
+    display: flex;
+    flex-direction: column;
     background: var(--color-background);
     color: var(--color-foreground);
     pointer-events: none;
   }
 
+  .bundles__compare {
+    font-size: 0.75em;
+    opacity: 0.7;
+  }
+
   .bundles__card:hover slideshow-arrows .slideshow-control,
   .bundles__card slideshow-arrows .slideshow-control:focus-visible {
     animation: arrowsSlideIn var(--animation-speed) var(--animation-easing) forwards;
+  }
+
+  .bundles__caption {
+    margin: 0;
+    opacity: 0.75;
   }
 
   .bundles__form form {
@@ -273,17 +295,12 @@
   }
 
   @media (max-width: 749px) {
-    :root:has(.bundles) {
-      scroll-snap-type: y proximity;
-    }
-
     .bundles__row {
       flex-direction: column;
     }
 
     .bundles__item {
       flex: none;
-      scroll-snap-align: center;
     }
   }
 {% endstylesheet %}
@@ -366,7 +383,12 @@
     root.querySelectorAll('[data-bundle-variant]').forEach((select) =>
       select.addEventListener('change', () => {
         const price = select.closest('.bundles__item').querySelector('[data-bundle-price]');
-        if (price) price.textContent = select.selectedOptions[0].dataset.price;
+        if (!price) return;
+        const { price: now, compare } = select.selectedOptions[0].dataset;
+        price.querySelector('[data-bundle-current]').textContent = now;
+        const was = price.querySelector('[data-bundle-compare]');
+        was.textContent = compare;
+        was.hidden = !compare;
       })
     );
   })();
@@ -457,6 +479,22 @@
           "type": "product",
           "id": "product",
           "label": "t:settings.product"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "caption",
+          "label": "t:content.caption"
+        },
+        {
+          "type": "select",
+          "id": "aspect_ratio",
+          "label": "t:settings.aspect_ratio",
+          "options": [
+            { "value": "1", "label": "t:options.square" },
+            { "value": "4 / 5", "label": "t:options.portrait" },
+            { "value": "16 / 9", "label": "t:options.landscape" }
+          ],
+          "default": "1"
         }
       ]
     }
