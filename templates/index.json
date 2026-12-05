@@ -337,7 +337,7 @@
                   "type": "price",
                   "name": "t:names.product_price",
                   "settings": {
-                    "show_sale_price_first": true,
+                    "show_sale_price_first": false,
                     "show_installments": false,
                     "show_tax_info": false,
                     "type_preset": "paragraph",
@@ -384,6 +384,9 @@
           ]
         }
       },
+      "custom_css": [
+        ".compare-at-price {font-size: 0.88em;}"
+      ],
       "name": "Featured collection",
       "settings": {
         "collection": "all",
@@ -745,7 +748,7 @@
         "margin_bottom": 0,
         "max_width": 760,
         "aspect_ratio": "4 / 3",
-        "initial_position": 90,
+        "initial_position": 50,
         "border_radius": 0,
         "color_scheme": "",
         "border_width": 3,
