@@ -23,7 +23,7 @@
   <marquee-component
     class="announcement-bar__marquee"
     style="--marquee-gap: 48px; --marquee-direction: normal;"
-    data-speed-factor="{{ section.settings.speed | times: 5 }}"
+    data-speed-factor="{{ 125.0 | divided_by: section.settings.speed }}"
     data-movement-direction="normal"
   >
     <div class="marquee__wrapper" ref="wrapper">
@@ -45,6 +45,8 @@
   /* marquee layout + motion come from sections/marquee.liquid (marquee-component) */
   .announcement-bar__marquee {
     grid-column: 1 / -1;
+    /* the repeated-text strip is very wide; without this it stretches the section in the body's flex column */
+    contain: inline-size;
   }
 
   .announcement-bar--lines::before,
@@ -97,11 +99,11 @@
     {
       "type": "range",
       "id": "speed",
-      "label": "t:settings.scroll_speed",
-      "min": 2,
+      "label": "t:settings.speed",
+      "min": 1,
       "max": 10,
-      "default": 5,
-      "unit": "sec"
+      "step": 1,
+      "default": 5
     },
     {
       "type": "header",
