@@ -1,5 +1,7 @@
 {
   "names": {
+    "bundles": "Packs",
+    "bundle": "Pack",
     "404": "404",
     "borders": "Contornos",
     "collapsible_row": "Linha recolhível",
@@ -192,6 +194,9 @@
     "layered_slideshow": "Apresentação em camadas"
   },
   "settings": {
+    "show_price": "Mostrar preço na imagem",
+    "rows": "Linhas (computador)",
+    "card_width": "Largura do cartão",
     "alignment": "Alinhamento",
     "autoplay": "Reprodução automática",
     "background": "Fundo",
@@ -1090,6 +1095,7 @@
     "subheading_placeholder": "Uma frase curta abaixo do título"
   },
   "info": {
+    "card_width_hover": "Largura para a qual o cartão cresce ao passar o rato. Os cartões encolhem para caber na linha.",
     "video_alt_text": "Descreva o vídeo para utilizadores de tecnologia de apoio",
     "video_autoplay": "Os vídeos serão silenciados por predefinição",
     "video_external": "Utilize um URL do YouTube ou do Vimeo",

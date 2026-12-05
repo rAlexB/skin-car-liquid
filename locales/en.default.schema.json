@@ -215,6 +215,7 @@
     "work_quickly_to_ship": "<p>We will work quickly to ship your order as soon as possible. Once your order has shipped, you will receive an email with further information. Delivery times vary depending on your location.</p>"
   },
   "info": {
+    "card_width_hover": "Width a card grows back to on hover. Cards shrink to fit their row.",
     "actions_display_style": "Icons are always used on mobile",
     "applies_on_image_only": "Applies to images only",
     "aspect_ratio_adjusted": "Adjusted in some layouts",
@@ -241,6 +242,8 @@
     "label_above_heading": "Small uppercase text shown above the heading"
   },
   "names": {
+    "bundles": "Bundles",
+    "bundle": "Bundle",
     "column": "Column",
     "product_title": "Product title",
     "custom_liquid": "Custom Liquid",
@@ -755,6 +758,9 @@
     "below_media": "Below media"
   },
   "settings": {
+    "show_price": "Show price on media",
+    "rows": "Rows (desktop)",
+    "card_width": "Card width",
     "accordion": "Accordion",
     "account": "Account",
     "actions_display_style": "Menu style",

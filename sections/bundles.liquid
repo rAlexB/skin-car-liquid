@@ -1,0 +1,492 @@
+{%- liquid
+  assign count = section.blocks.size
+  assign rows = section.settings.rows
+  if count < rows
+    assign rows = count
+  endif
+  if count > 0
+    assign per_row = count | times: 1.0 | divided_by: rows | ceil
+    assign last_in_row = per_row | minus: 1
+  endif
+-%}
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    margin-top: {{ section.settings.margin_top }}rem;
+    margin-bottom: {{ section.settings.margin_bottom }}rem;
+    --bundle-height: {{ section.settings.card_height }}px;
+    --bundle-width: {{ section.settings.card_width }}px;
+    --bundle-gap: {{ section.settings.gap }}px;
+  }
+{% endstyle %}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div class="bundles full-width color-{{ section.settings.color_scheme }}">
+  {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+    <div class="bundles__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="bundles__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="bundles__subheading">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- if count > 0 -%}
+    <div class="bundles__rows">
+      {%- for block in section.blocks -%}
+        {%- assign product = block.settings.product -%}
+        {%- assign row_index = forloop.index0 | modulo: per_row -%}
+        {%- if row_index == 0 -%}<div class="bundles__row">{%- endif -%}
+
+        {%- assign variant = product.selected_or_first_available_variant -%}
+        <div class="bundles__item" {{ block.shopify_attributes }}>
+          <h3 class="bundles__name">{{ product.title }}</h3>
+
+          {%- if product == blank -%}
+            <div class="bundles__card">
+              <div class="bundles__slide is-active">{{ 'product-1' | placeholder_svg_tag }}</div>
+            </div>
+          {%- else -%}
+
+          <div class="bundles__card" data-bundle-card>
+            <a href="{{ product.url }}" class="bundles__link" aria-label="{{ product.title | escape }}"></a>
+
+            <div class="bundles__media">
+              {%- for media in product.media -%}
+                <div class="bundles__slide{% if forloop.first %} is-active{% endif %}">
+                  {%- if media.media_type == 'video' -%}
+                    {{ media | video_tag: muted: true, playsinline: true, preload: 'metadata', class: 'bundles__video' }}
+                  {%- else -%}
+                    {# shortcut: YouTube/Vimeo and 3D media show their preview image only; add players if merchants use them #}
+                    {{
+                      media.preview_image
+                      | image_url: width: 1200
+                      | image_tag: loading: 'lazy', widths: '400,600,900,1200', sizes: '(min-width: 750px) 40vw, 100vw'
+                    }}
+                  {%- endif -%}
+                </div>
+              {%- else -%}
+                <div class="bundles__slide is-active">{{ 'product-1' | placeholder_svg_tag }}</div>
+              {%- endfor -%}
+            </div>
+
+            {%- if section.settings.show_price -%}
+              <span class="bundles__price" data-bundle-price>{{ variant.price | money }}</span>
+            {%- endif -%}
+
+            {%- if product.media.size > 1 -%}
+              <button type="button" class="bundles__arrow bundles__arrow--prev" data-bundle-step="-1" aria-label="{{ 'accessibility.slideshow_previous' | t }}">
+                {{- 'icon-chevron-left.svg' | inline_asset_content -}}
+              </button>
+              <button type="button" class="bundles__arrow bundles__arrow--next" data-bundle-step="1" aria-label="{{ 'accessibility.slideshow_next' | t }}">
+                {{- 'icon-chevron-right.svg' | inline_asset_content -}}
+              </button>
+            {%- endif -%}
+          </div>
+
+          <product-form-component
+            class="bundles__form"
+            data-section-id="{{ section.id }}"
+            data-product-id="{{ product.id }}"
+            data-product-url="{{ product.url }}"
+            on:submit="/handleSubmit"
+          >
+            <div class="visually-hidden" aria-live="assertive" role="status" aria-atomic="true" ref="liveRegion"></div>
+            {%- assign form_id = 'BundleForm-' | append: section.id | append: '-' | append: product.id -%}
+            {%- form 'product', product, id: form_id -%}
+              {%- if product.has_only_default_variant -%}
+                <input type="hidden" name="id" ref="variantId" value="{{ variant.id }}">
+              {%- else -%}
+                <select
+                  name="id"
+                  ref="variantId"
+                  class="bundles__variant"
+                  aria-label="{{ product.title | escape }}"
+                  data-bundle-variant
+                >
+                  {%- for v in product.variants -%}
+                    <option
+                      value="{{ v.id }}"
+                      data-price="{{ v.price | money | escape }}"
+                      {% if v.id == variant.id %}selected{% endif %}
+                      {% unless v.available %}disabled{% endunless %}
+                    >
+                      {{ v.title }}{% unless v.available %} — {{ 'products.product.sold_out' | t }}{% endunless %}
+                    </option>
+                  {%- endfor -%}
+                </select>
+              {%- endif -%}
+
+              {%- if product.available -%}
+                {%- assign atc_text = 'products.product.add_to_cart' | t -%}
+              {%- else -%}
+                {%- assign atc_text = 'products.product.sold_out' | t -%}
+              {%- endif -%}
+              {%- render 'add-to-cart-button',
+                can_add_to_cart: product.available,
+                add_to_cart_text: atc_text,
+                product: product,
+                class: 'bundles__atc'
+              -%}
+            {%- endform -%}
+          </product-form-component>
+          {%- endif -%}
+        </div>
+
+        {%- if row_index == last_in_row or forloop.last -%}</div>{%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .bundles {
+    padding-inline: var(--page-margin);
+  }
+
+  .bundles__header {
+    max-width: var(--page-width);
+    margin: 0 auto 2rem;
+    text-align: center;
+    color: var(--color-foreground);
+  }
+
+  .bundles__subheading {
+    margin-top: 0.5rem;
+  }
+
+  .bundles__rows {
+    max-width: var(--page-width);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bundle-gap);
+  }
+
+  .bundles__row {
+    display: flex;
+    justify-content: center;
+    gap: var(--bundle-gap);
+  }
+
+  .bundles__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    flex: 0 1 var(--bundle-width);
+    transition: flex-shrink 0.4s ease;
+  }
+
+  .bundles__name {
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bundles__card {
+    position: relative;
+    height: var(--bundle-height);
+    overflow: hidden;
+    background: var(--color-background);
+  }
+
+  .bundles__link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .bundles__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .bundles__slide.is-active {
+    opacity: 1;
+  }
+
+  .bundles__slide img,
+  .bundles__slide video,
+  .bundles__slide svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .bundles__price {
+    position: absolute;
+    inset-block-end: 1rem;
+    inset-inline-start: 1rem;
+    z-index: 1;
+    padding: 0.25rem 0.75rem;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    pointer-events: none;
+  }
+
+  .bundles__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .bundles__arrow svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .bundles__arrow--prev { inset-inline-start: 0.5rem; }
+  .bundles__arrow--next { inset-inline-end: 0.5rem; }
+
+  .bundles__card:hover .bundles__arrow,
+  .bundles__arrow:focus-visible {
+    opacity: 1;
+  }
+
+  .bundles__form form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .bundles__variant {
+    width: 100%;
+  }
+
+  .bundles__atc {
+    width: 100%;
+  }
+
+  @media (hover: hover) and (min-width: 750px) {
+    .bundles__item:hover {
+      flex-shrink: 0;
+    }
+  }
+
+  @media (hover: none) {
+    .bundles__arrow {
+      display: none;
+    }
+  }
+
+  @media (max-width: 749px) {
+    :root:has(.bundles) {
+      scroll-snap-type: y proximity;
+    }
+
+    .bundles__row {
+      flex-direction: column;
+    }
+
+    .bundles__item {
+      flex: none;
+      scroll-snap-align: center;
+    }
+
+    /* cap so name + card + button fit one screen: one bundle at a time */
+    .bundles__card {
+      height: min(var(--bundle-height), calc(100svh - 12rem));
+    }
+  }
+{% endstylesheet %}
+
+<script>
+  (() => {
+    const root = document.currentScript.closest('.shopify-section').querySelector('.bundles');
+    if (!root || root.dataset.bundlesInit) return;
+    root.dataset.bundlesInit = '1';
+
+    const desktop = matchMedia('(hover: hover) and (min-width: 750px)');
+    const ADVANCE_MS = 3000;
+
+    const slides = (card) => [...card.querySelectorAll('.bundles__slide')];
+    const activeIndex = (card) => slides(card).findIndex((s) => s.classList.contains('is-active'));
+    const activeVideo = (card) => card.querySelector('.bundles__slide.is-active video');
+    const pauseAll = (card) => card.querySelectorAll('video').forEach((v) => v.pause());
+    const play = (v) => {
+      if (!v) return;
+      v.muted = true;
+      v.loop = desktop.matches; // mobile waits for 'ended' before advancing
+      v.play().catch(() => {});
+    };
+
+    function show(card, i) {
+      const list = slides(card);
+      const next = (i + list.length) % list.length;
+      pauseAll(card);
+      list.forEach((s, n) => s.classList.toggle('is-active', n === next));
+      const v = activeVideo(card);
+      if (v) v.currentTime = 0;
+      if (card.matches(':hover') || card.dataset.inView) play(v);
+    }
+
+    // Mobile: advance every 3s while fully in view; a video holds until it ends.
+    function schedule(card) {
+      clearTimeout(card._timer);
+      const token = (card._token = (card._token || 0) + 1);
+      if (slides(card).length < 2) return;
+      card._timer = setTimeout(() => {
+        if (token !== card._token) return;
+        const v = activeVideo(card);
+        const advance = () => {
+          if (token !== card._token) return;
+          show(card, activeIndex(card) + 1);
+          schedule(card);
+        };
+        if (v && !v.paused && !v.ended) v.addEventListener('ended', advance, { once: true });
+        else advance();
+      }, ADVANCE_MS);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (desktop.matches) return;
+        for (const { target: card, isIntersecting } of entries) {
+          if (isIntersecting) {
+            card.dataset.inView = '1';
+            play(activeVideo(card));
+            schedule(card);
+          } else {
+            delete card.dataset.inView;
+            card._token = (card._token || 0) + 1;
+            clearTimeout(card._timer);
+            pauseAll(card);
+          }
+        }
+      },
+      { threshold: 0.95 } // ~"fully shown"; exact 1.0 misses on sub-pixel layouts
+    );
+
+    root.querySelectorAll('[data-bundle-card]').forEach((card) => {
+      observer.observe(card);
+      card.addEventListener('mouseenter', () => desktop.matches && play(activeVideo(card)));
+      card.addEventListener('mouseleave', () => desktop.matches && pauseAll(card));
+      card.querySelectorAll('[data-bundle-step]').forEach((btn) =>
+        btn.addEventListener('click', () => show(card, activeIndex(card) + Number(btn.dataset.bundleStep)))
+      );
+    });
+
+    root.querySelectorAll('[data-bundle-variant]').forEach((select) =>
+      select.addEventListener('change', () => {
+        const price = select.closest('.bundles__item').querySelector('[data-bundle-price]');
+        if (price) price.textContent = select.selectedOptions[0].dataset.price;
+      })
+    );
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "t:names.bundles",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "t:settings.margin_top",
+      "min": 0, "max": 10, "step": 0.5, "unit": "rem", "default": 4
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "t:settings.margin_bottom",
+      "min": 0, "max": 10, "step": 0.5, "unit": "rem", "default": 4
+    },
+    {
+      "type": "header",
+      "content": "t:content.section_header"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:settings.heading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "t:settings.subheading"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "t:settings.show_price",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "range",
+      "id": "rows",
+      "label": "t:settings.rows",
+      "min": 1, "max": 3, "step": 1, "default": 1
+    },
+    {
+      "type": "range",
+      "id": "card_width",
+      "label": "t:settings.card_width",
+      "info": "t:info.card_width_hover",
+      "min": 200, "max": 700, "step": 10, "unit": "px", "default": 360
+    },
+    {
+      "type": "range",
+      "id": "card_height",
+      "label": "t:settings.card_height",
+      "min": 250, "max": 900, "step": 10, "unit": "px", "default": 520
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:settings.gap",
+      "min": 0, "max": 48, "step": 2, "unit": "px", "default": 12
+    }
+  ],
+  "blocks": [
+    {
+      "type": "bundle",
+      "name": "t:names.bundle",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:settings.product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.bundles",
+      "blocks": [
+        { "type": "bundle" },
+        { "type": "bundle" },
+        { "type": "bundle" }
+      ]
+    }
+  ]
+}
+{% endschema %}
