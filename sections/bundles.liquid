@@ -45,6 +45,9 @@
           {%- if block.settings.heading != blank -%}
             <h3 class="bundles__name">{{ block.settings.heading }}</h3>
           {%- endif -%}
+          {%- if block.settings.caption != blank -%}
+            <p class="bundles__caption">{{ block.settings.caption }}</p>
+          {%- endif -%}
 
           {%- if product == blank -%}
             <div class="bundles__card">
@@ -61,7 +64,7 @@
                   {%- if media.media_type == 'video' -%}
                     {{ media | video_tag: muted: true, playsinline: true, preload: 'metadata', class: 'bundles__video' }}
                   {%- else -%}
-                    {# shortcut: YouTube/Vimeo and 3D media show their preview image only; add players if merchants use them #}
+                    {% # shortcut: YouTube/Vimeo and 3D media show their preview image only; add players if merchants use them %}
                     {{
                       media.preview_image
                       | image_url: width: 1200
@@ -87,10 +90,6 @@
               {%- render 'slideshow-arrows', icon_style: 'arrow' -%}
             {%- endif -%}
           </div>
-
-          {%- if block.settings.caption != blank -%}
-            <p class="bundles__caption">{{ block.settings.caption }}</p>
-          {%- endif -%}
 
           <product-form-component
             class="bundles__form"
