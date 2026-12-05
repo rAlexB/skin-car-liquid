@@ -38,6 +38,12 @@
     --font-brand--weight: 700;
     /* Use the logo/brand font for H1 headings (overrides theme-styles-variables) */
     --font-h1--family: var(--font-brand);
+    /* All heading presets (H2–H6) default to the brand font too; body/paragraph text is untouched */
+    --font-h2--family: var(--font-brand);
+    --font-h3--family: var(--font-brand);
+    --font-h4--family: var(--font-brand);
+    --font-h5--family: var(--font-brand);
+    --font-h6--family: var(--font-brand);
     --page-width: var(--{{ settings.page_width }}-page-width, 90rem);
     --page-margin: 20px;
     --color-background-text: var(--color-foreground);
