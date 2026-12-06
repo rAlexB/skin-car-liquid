@@ -167,19 +167,14 @@
   </sticky-add-to-cart>
 {% endif %}
 
-{%- liquid
-  # 67 = the theme's original calculated layout (2fr/1fr, narrower sidebar below 1200px): emit nothing
-  assign media_width = section.settings.media_width
-  assign details_width = 100 | minus: media_width
--%}
-{%- if media_width != 67 and section.settings.equal_columns == false -%}
+{%- if section.settings.media_scale < 100 -%}
   {% style %}
+    /* Visual scale only: the media keeps its original layout box, so the freed space becomes even
+       padding around it and no other element (price, description, sections below) moves or resizes */
     @media screen and (min-width: 750px) {
-      #shopify-section-{{ section.id }} .product-information__grid.product-information--media-left:not(.product-information__grid--half, .product-information--media-none) {
-        grid-template-columns: minmax(0, {{ media_width }}fr) minmax(0, {{ details_width }}fr);
-      }
-      #shopify-section-{{ section.id }} .product-information__grid.product-information--media-right:not(.product-information__grid--half, .product-information--media-none) {
-        grid-template-columns: minmax(0, {{ details_width }}fr) minmax(0, {{ media_width }}fr);
+      #shopify-section-{{ section.id }} .product-information__media > * {
+        scale: {{ section.settings.media_scale | divided_by: 100.0 }};
+        transform-origin: center;
       }
     }
   {% endstyle %}
@@ -435,15 +430,14 @@
     },
     {
       "type": "range",
-      "id": "media_width",
-      "label": "t:settings.media_width",
-      "info": "t:info.media_width_original",
-      "min": 30,
-      "max": 75,
-      "step": 1,
+      "id": "media_scale",
+      "label": "t:settings.media_scale",
+      "info": "t:info.media_scale",
+      "min": 50,
+      "max": 100,
+      "step": 5,
       "unit": "%",
-      "default": 67,
-      "visible_if": "{{ section.settings.equal_columns == false }}"
+      "default": 100
     },
     {
       "type": "checkbox",

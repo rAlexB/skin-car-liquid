@@ -194,6 +194,7 @@
     "layered_slideshow": "Apresentação em camadas"
   },
   "settings": {
+    "media_scale": "Escala da multimédia",
     "line_offset": "Distância à margem",
     "show_lines": "Mostrar linhas",
     "show_decoration": "Mostrar decoração",
@@ -1100,7 +1101,7 @@
     "subheading_placeholder": "Uma frase curta abaixo do título"
   },
   "info": {
-    "media_width_original": "Apenas em computador. 67% mantém o esquema original do tema.",
+    "media_scale": "Apenas em computador. Reduz a multimédia dentro da sua coluna; 100% é o tamanho original.",
     "lines_min_padding": "As linhas só aparecem quando o preenchimento superior e inferior é pelo menos a distância à margem mais a espessura.",
     "card_width_hover": "Largura para a qual o cartão cresce ao passar o rato. Os cartões encolhem para caber na linha.",
     "video_alt_text": "Descreva o vídeo para utilizadores de tecnologia de apoio",
