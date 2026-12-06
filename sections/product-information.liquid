@@ -172,7 +172,8 @@
     /* Visual scale only: the media keeps its original layout box, so the freed space becomes even
        padding around it and no other element (price, description, sections below) moves or resizes */
     @media screen and (min-width: 750px) {
-      #shopify-section-{{ section.id }} .product-information__media > * {
+      /* scale each media inside its slot, not the carousel: scaling the scroller let the next slide's edge bleed through */
+      #shopify-section-{{ section.id }} .product-information__media .product-media {
         scale: {{ section.settings.media_scale | divided_by: 100.0 }};
         transform-origin: center;
       }
