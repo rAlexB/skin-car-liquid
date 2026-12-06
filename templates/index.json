@@ -622,13 +622,13 @@
                 "max_width": "normal",
                 "alignment": "left",
                 "type_preset": "h2",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
+                "font": "var(--font-brand--family)",
+                "font_size": "2rem",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
-                "color": "",
+                "color": "var(--color-foreground)",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -668,9 +668,9 @@
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
-                "type_preset": "h5",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
+                "type_preset": "custom",
+                "font": "var(--font-brand--family)",
+                "font_size": "1.125rem",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
@@ -761,10 +761,89 @@
         "after_label": "Depois",
         "subtext": "Arrasta o cursor para veres os resultados do nosso detailing profissional."
       }
+    },
+    "header_announcements_TeCEq": {
+      "type": "header-announcements",
+      "blocks": {
+        "announcement_7fHVr": {
+          "type": "_announcement",
+          "settings": {
+            "text": "Transportes incluídos a partir de 80€",
+            "link": "",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "weight": "700",
+            "letter_spacing": "normal",
+            "case": "none"
+          }
+        }
+      },
+      "block_order": [
+        "announcement_7fHVr"
+      ],
+      "name": "t:names.announcement_bar",
+      "settings": {
+        "speed": 5,
+        "show_lines": true,
+        "line_thickness": 1,
+        "line_offset": 7,
+        "line_color": "var(--color-primary)",
+        "section_width": "page-width",
+        "color_scheme": "scheme-2",
+        "divider_width": 0,
+        "padding-block-start": 15,
+        "padding-block-end": 15
+      }
+    },
+    "bundles_RnqxVm": {
+      "type": "bundles",
+      "blocks": {
+        "bundle_CMAkJC": {
+          "type": "bundle",
+          "settings": {
+            "heading": "",
+            "heading_font": "var(--font-brand)",
+            "product": "kit-natal-interior",
+            "caption": "",
+            "aspect_ratio": "1"
+          }
+        },
+        "bundle_E8nT8m": {
+          "type": "bundle",
+          "settings": {
+            "heading": "",
+            "heading_font": "var(--font-brand)",
+            "product": "kit-natal-lavagem-exterior",
+            "caption": "",
+            "aspect_ratio": "1"
+          }
+        }
+      },
+      "block_order": [
+        "bundle_CMAkJC",
+        "bundle_E8nT8m"
+      ],
+      "name": "t:names.bundles",
+      "settings": {
+        "color_scheme": "",
+        "padding-block-start": 48,
+        "padding-block-end": 48,
+        "heading": "Torna o teu Natal mais especial",
+        "heading_font": "var(--font-brand)",
+        "subheading": "Estes kits incluem tudo o que precisas para uma limpeza detalhada do teu veículo.",
+        "show_decoration": true,
+        "decoration_opacity": 100,
+        "show_price": true,
+        "rows": 1,
+        "card_width": 360,
+        "gap": 36
+      }
     }
   },
   "order": [
     "hero_iLBwPd",
+    "header_announcements_TeCEq",
+    "bundles_RnqxVm",
     "product_list_EDUBdR",
     "media_with_content_LfPdEJ",
     "stats_highlight_kR7mQ2",
