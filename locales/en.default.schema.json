@@ -216,6 +216,7 @@
     "work_quickly_to_ship": "<p>We will work quickly to ship your order as soon as possible. Once your order has shipped, you will receive an email with further information. Delivery times vary depending on your location.</p>"
   },
   "info": {
+    "media_width_original": "Desktop only. 67% keeps the theme's original layout.",
     "lines_min_padding": "Lines only show when top and bottom padding are at least the distance from the edge plus the thickness.",
     "card_width_hover": "Width a card grows back to on hover. Cards shrink to fit their row.",
     "actions_display_style": "Icons are always used on mobile",

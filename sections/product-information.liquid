@@ -167,6 +167,24 @@
   </sticky-add-to-cart>
 {% endif %}
 
+{%- liquid
+  # 67 = the theme's original calculated layout (2fr/1fr, narrower sidebar below 1200px): emit nothing
+  assign media_width = section.settings.media_width
+  assign details_width = 100 | minus: media_width
+-%}
+{%- if media_width != 67 and section.settings.equal_columns == false -%}
+  {% style %}
+    @media screen and (min-width: 750px) {
+      #shopify-section-{{ section.id }} .product-information__grid.product-information--media-left:not(.product-information__grid--half, .product-information--media-none) {
+        grid-template-columns: minmax(0, {{ media_width }}fr) minmax(0, {{ details_width }}fr);
+      }
+      #shopify-section-{{ section.id }} .product-information__grid.product-information--media-right:not(.product-information__grid--half, .product-information--media-none) {
+        grid-template-columns: minmax(0, {{ details_width }}fr) minmax(0, {{ media_width }}fr);
+      }
+    }
+  {% endstyle %}
+{%- endif -%}
+
 {% render 'product-information-content',
   product_media_size: closest.product.media.size,
   section_id: section.id,
@@ -414,6 +432,18 @@
       "id": "equal_columns",
       "label": "t:settings.equal_columns",
       "default": false
+    },
+    {
+      "type": "range",
+      "id": "media_width",
+      "label": "t:settings.media_width",
+      "info": "t:info.media_width_original",
+      "min": 30,
+      "max": 75,
+      "step": 1,
+      "unit": "%",
+      "default": 67,
+      "visible_if": "{{ section.settings.equal_columns == false }}"
     },
     {
       "type": "checkbox",
